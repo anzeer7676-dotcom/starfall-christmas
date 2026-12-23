@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#03050b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="四幕原创圣诞互动视觉：星屑圣诞树、极光圣诞湖、雪夜圣诞屋与水晶圣诞球。"
+    />
+    <title>星屑圣诞树 · 星河圣诞夜</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#scene-dock">跳至场景选择</a>
+    <main id="app" class="app ui-active" data-scene="tree">
+      <canvas id="scene-canvas" class="scene-canvas" role="img" aria-label="星屑圣诞树"></canvas>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+
+      <header id="masthead" class="masthead">
+        <div class="masthead__eyebrow">
+          <span id="scene-index" class="masthead__number">01</span>
+          <span id="scene-kicker" class="masthead__kicker">SCENE 01 · STARFALL FIR</span>
+        </div>
+        <h1 id="scene-title" class="masthead__title">星屑圣诞树</h1>
+        <p id="scene-description" class="masthead__description">
+          万众星屑汇成一棵圣诞树，顶星亮起时，金色的祝愿从树梢落向雪地。
+        </p>
+      </header>
+
+      <div id="utility-bar" class="utility-bar" aria-label="页面控制">
+        <button id="audio-toggle" class="icon-button" type="button" aria-label="开启音乐" aria-expanded="false" title="开启音乐">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 9.5v5h3.2l4.3 3.4V6.1L8.2 9.5H5z" />
+            <path class="sound-wave" d="M16 8.2c1.8 1.7 1.8 5.9 0 7.6M18.8 5.7c3.4 3.4 3.4 9.2 0 12.6" />
+          </svg>
+          <span class="icon-button__pulse" aria-hidden="true"></span>
+        </button>
+        <button id="settings-toggle" class="icon-button" type="button" aria-label="打开设置" aria-expanded="false" title="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 8.1A3.9 3.9 0 1 0 12 15.9 3.9 3.9 0 0 0 12 8.1z" />
+            <path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" />
+          </svg>
+        </button>
+        <button id="fullscreen-toggle" class="icon-button" type="button" aria-label="进入全屏" title="全屏 (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+          </svg>
+        </button>
+      </div>
+
+      <section id="audio-panel" class="popover audio-panel" aria-label="圣诞音乐" hidden>
+        <div class="audio-panel__topline">
+          <span class="audio-panel__label">CHRISTMAS RADIO</span>
+          <span id="audio-status" class="audio-panel__status" role="status" aria-live="polite" hidden></span>
+        </div>
+        <div class="audio-panel__track">
+          <span class="record" aria-hidden="true"><span></span></span>
+          <div>
+            <p id="audio-title" class="audio-panel__title">Jingle Bells</p>
+            <p id="audio-artist" class="audio-panel__artist">Ulli Bögershausen</p>
+          </div>
+        </div>
+        <div class="audio-panel__controls">
+          <button id="audio-previous" class="mini-button" type="button" aria-label="上一首">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M18 6l-8 6 8 6V6z" /></svg>
+          </button>
+          <button id="audio-play" class="audio-play" type="button" aria-label="播放">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5L8 5.5z" /></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+          </button>
+          <button id="audio-next" class="mini-button" type="button" aria-label="下一首">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5v14M6 6l8 6-8 6V6z" /></svg>
+          </button>
+        </div>
+        <label class="volume-row" for="audio-volume">
+          <span>音量</span>
+          <input id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.72" />
+        </label>
+      </section>
+
+      <section id="settings-panel" class="popover settings-panel" aria-label="画面设置" hidden>
+        <div class="popover__heading">
+          <span class="audio-panel__label">VIEW SETTINGS</span>
+          <span id="quality-summary" class="settings-panel__summary">自动 · 当前精细</span>
+        </div>
+        <fieldset class="setting-group">
+          <legend>渲染画质</legend>
+          <div id="quality-options" class="quality-options" role="group" aria-label="渲染画质"></div>
+        </fieldset>
+        <label class="switch-row" for="motion-toggle">
+          <span>
+            <strong>减少动效</strong>
+            <small>减弱镜头、雪花和场景过渡</small>
+          </span>
+          <input id="motion-toggle" type="checkbox" />
+          <span class="switch-ui" aria-hidden="true"></span>
+        </label>
+        <p class="settings-panel__footnote">快捷键：1–4 切幕 · ← → 切换 · M 音乐 · F 全屏</p>
+      </section>
+
+      <div id="interaction-hint" class="interaction-hint" aria-hidden="true">
+        <span class="interaction-hint__mouse"></span>
+        <span id="interaction-hint-text">拖拽轻转 · 点击树梢释放烟花</span>
+      </div>
+
+      <nav id="scene-dock" class="scene-dock" aria-label="选择圣诞场景"></nav>
+
+      <div class="brandmark" aria-hidden="true">
+        <span>STARFALL</span>
+        <i></i>
+        <span>CHRISTMAS</span>
+      </div>
+
+      <div id="fallback-view" class="fallback-view" role="status" hidden>
+        <div id="fallback-art" class="fallback-art"></div>
+        <p id="fallback-message" class="fallback-message"></p>
+      </div>
+
+      <div id="scene-veil" class="scene-veil" aria-hidden="false">
+        <div class="scene-veil__content">
+          <span class="scene-veil__star">✦</span>
+          <span class="scene-veil__label">正在点亮圣诞夜</span>
+        </div>
+        <i class="flake flake--1"></i><i class="flake flake--2"></i><i class="flake flake--3"></i>
+        <i class="flake flake--4"></i><i class="flake flake--5"></i><i class="flake flake--6"></i>
+      </div>
+    </main>
+    <noscript>这个互动圣诞场景需要启用 JavaScript。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
